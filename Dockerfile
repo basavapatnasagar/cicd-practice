@@ -1,6 +1,13 @@
-FROM python:3.8.0-slim
+FROM python:3.8-slim
+
 WORKDIR /app
-ADD . /app
-RUN pip install --trusted-host pypi.python.org Flask
+COPY . /app
+
+# Install dependencies
+RUN pip install --no-cache-dir Flask gunicorn
+
+# Set environment variable (optional)
 ENV NAME Mark
-CMD ["python", "app.py"]
+
+# Use Gunicorn for production
+CMD ["gunicorn", "-b", "0.0.0.0:8080", "app:app"]
